@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a472a 0%, #2d6a4f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#app {
+    width: 100%;
+    max-width: 1400px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+/* Welcome screen */
+.welcome-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    text-align: center;
+    background: linear-gradient(135deg, #f7f3e8, #fff8e7);
+    min-height: 500px;
+}
+
+.welcome-container h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: #1a472a;
+    text-shadow: 2px 2px 0 #e9c46a;
+}
+
+.welcome-container p {
+    color: #2d6a4f;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.welcome-container input {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: 2px solid #e9c46a;
+    border-radius: 50px;
+    width: 280px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: 0.2s;
+    background: white;
+}
+
+.welcome-container input:focus {
+    border-color: #1a472a;
+    box-shadow: 0 0 0 3px rgba(26,71,42,0.2);
+}
+
+.welcome-container button {
+    background: linear-gradient(135deg, #1a472a, #2d6a4f);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: bold;
+}
+
+.welcome-container button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Main page */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.header {
+    background: linear-gradient(135deg, #1a472a, #2d6a4f);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header h2 {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: white;
+    color: #1a472a;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 0;
+    background: #e9ecef;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.tab-btn {
+    padding: 14px 28px;
+    font-size: 1rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 600;
+    color: #495057;
+}
+
+.tab-btn:hover {
+    background: #dee2e6;
+}
+
+.tab-btn.active {
+    background: white;
+    color: #1a472a;
+    border-bottom: 3px solid #1a472a;
+    margin-bottom: -2px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Controls */
+.controls {
+    padding: 20px 30px;
+    background: #f8f9ff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    align-items: center;
+}
+
+.controls input, .controls select, .controls button {
+    padding: 8px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.controls button {
+    background: #1a472a;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    background: #2d6a4f;
+}
+
+.stats {
+    padding: 10px 30px;
+    background: #e9ecef;
+    font-size: 0.9rem;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.data-table-container {
+    padding: 20px 30px;
+    overflow-x: auto;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+th {
+    background: #1a472a;
+    color: white;
+    padding: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+th:hover {
+    background: #2d6a4f;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f3ff;
+}
+
+.keyboard-hint {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #888;
+    padding: 10px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #f1f1f1;
+    font-size: 0.8rem;
+    color: #666;
+}
